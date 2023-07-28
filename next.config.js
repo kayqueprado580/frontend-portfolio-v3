@@ -2,6 +2,17 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
+  async rewrites() {
+    return [
+      {
+        source: '/graphql',
+        destination: '/proxy', // Usando o nome da rota definida no arquivo proxy.ts
+      },
+    ];
+  },
+  env: {
+    SITE_TITLE: 'Kayque Prado',
+  },
 }
 
 module.exports = nextConfig

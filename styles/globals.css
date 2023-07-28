@@ -1,9 +1,38 @@
+/* styles/globals.css */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@import 'typeface-vt323'; /* VT323 */
+@import 'typeface-roboto-mono'; /* Roboto Mono */
+@import 'typeface-open-sans'; /* Open Sans */
+
+/* 
+font-family: 'Open Sans', sans-serif;
+font-family: 'Roboto Mono', monospace;
+font-family: 'VT323', monospace;
+*/
+
+
 html,
 body {
+  --white: #FAFAFA;
+  --red: #E83F5B;
+  --light-blue: #E0ECFF;
+  --background: #FBFCFF;
+  --overlay: #040911;
+  --icons-details: #A5B0C1;
+  --grey-dark: #4D5E77;
+  --grey-blue: #A1B2CD;
+  --grey-medium: #D3D9E2;
+  --grey-light: #E5EAF1;
+  --menu: #19596a;
+  --menu-hover: #2c9ebb;
+
   padding: 0;
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif, Roboto Mono, Open Sans, VT323;
 }
 
 a {
@@ -23,4 +52,96 @@ a {
     color: white;
     background: black;
   }
+}
+
+.bg-header-img {
+  position: relative;
+  top: -.4rem;
+  width: 100%;
+  min-height: auto;
+  text-align: center;
+  color: white;
+  background-image: url("../public/img/header.jpg");
+  background-position: center;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+}
+
+.title-page {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 400;
+  color: var(--overlay);
+  font-size: 2rem;
+}
+
+.subtitle-page {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 800;
+  color: var(--overlay);
+  font-size: 1rem;
+}
+
+.menu-index-wrapper {
+  font-family: 'VT323', monospace;
+  font-weight: bold;
+  font-size: 1.9rem;
+  border: 0;
+  background-color: transparent;
+}
+
+.menu-index-item a {
+  color: var(--menu);
+}
+
+.menu-index-item a:hover {
+  color: var(--menu-hover);
+}
+
+.title-page {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 400;
+  color: var(--overlay);
+  font-size: 2rem;
+}
+
+.subtitle-page {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 800;
+  color: var(--overlay);
+  font-size: 1rem;
+}
+
+.title-section {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 400;
+  color: var(--overlay);
+  font-size: 1.5rem;
+}
+
+.subtitle-section {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+  color: var(--overlay);
+  font-size: 0.8rem;
+}
+
+.text-resume {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 500;
+  color: var(--overlay);
+  font-size: 1rem;
+}
+
+.card-text {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+  color: var(--overlay);
+}
+
+.card-item:hover {
+  -moz-transform: scale(1.3);
+  -webkit-transform: scale(1.3);
+  transform: scale(1.3)
 }
