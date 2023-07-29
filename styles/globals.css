@@ -16,6 +16,7 @@ font-family: 'VT323', monospace;
 
 html,
 body {
+  scroll-behavior: smooth;
   --white: #FAFAFA;
   --red: #E83F5B;
   --light-blue: #E0ECFF;
@@ -144,4 +145,36 @@ a {
   -moz-transform: scale(1.3);
   -webkit-transform: scale(1.3);
   transform: scale(1.3)
+}
+
+.project-item {
+  display: block;
+  width: 20rem;
+}
+
+section.bg-contact {
+  background: url("../public/img/world-map-dark.jpg") no-repeat center center fixed;
+  background-size: cover;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  padding: 4rem 0px;
+}
+
+section.bg-contact .bg-links {
+  background-color: var(--grey-medium);
+  width: min(20rem, 35%);
+  border-radius: .5rem;
+}
+
+.contact {
+  text-decoration: none;
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+  color: var(--overlay);
+  font-size: 1rem;
+}
+
+.contact a {
+  text-decoration: none;
 }

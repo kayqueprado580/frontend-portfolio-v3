@@ -3,6 +3,9 @@ import SummaryComponent from './components/summaryComponent'
 import Navbar from './components/navbarComponent'
 import AboutComponent from './components/presentationComponent'
 import KnowledgeComponent from './components/knowledgesComponent'
+import ProjectsComponent from './components/projectsComponent'
+import ContactsComponent from './components/contactComponent'
+import Footer from './components/footerComponent'
 
 const Home: NextPage = () => {
   return (
@@ -11,6 +14,9 @@ const Home: NextPage = () => {
       <SummaryComponent />
       <AboutComponent />
       <KnowledgeComponent />
+      <ProjectsComponent />
+      <ContactsComponent />
+      <Footer />
     </div>
   )
 }

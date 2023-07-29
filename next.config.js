@@ -12,6 +12,7 @@ const nextConfig = {
   },
   env: {
     SITE_TITLE: 'Kayque Prado',
+    API_URL: 'http://localhost:3333',
   },
 }
 
