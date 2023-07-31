@@ -26,7 +26,7 @@ const LoginComponent: React.FC = () => {
         console.log('Token JWT:', response.data.access_token);
         sessionStorage.setItem('accessToken', response.data.access_token);
         // localStorage.setItem('accessToken', response.data.access_token);
-        router.push('/summaries');
+        router.push('/manager/summaries');
       } else {
         console.log('response:', response.data);
         console.log('Login falhou');

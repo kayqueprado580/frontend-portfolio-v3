@@ -2,7 +2,7 @@ import { gql } from '@apollo/client';
 
 const GET_ALL_SUMMARIES = gql`
 query {
-    summaries(skip: 0, take: 5) {
+    summaries(skip: 0, take: 1) {
       id
 		  title
 		  subtitle

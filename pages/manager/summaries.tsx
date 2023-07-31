@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import SummaryList from './components/CRUD/summaryListComponent';
-import SummaryForm from './components/CRUD/summaryFormComponent';
+import SummaryList from '../components/CRUD/summaries/summaryListComponent';
+import SummaryForm from '../components/CRUD/summaries/summaryFormComponent';
 import { useRouter } from 'next/router';
-import NavbarManagerComponent from './components/CRUD/navbarManagerComponent';
+import NavbarManagerComponent from '../components/CRUD/navbarManagerComponent';
 
 interface Summary {
   id: number;
@@ -20,46 +20,49 @@ const SummariesPage: React.FC = () => {
   const [showSummaryList, setShowSummaryList] = useState(true);
   const [selectedSummaryId, setSelectedSummaryId] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false); // Novo estado para controlar a exibição da modal
+  const [modalKey, setModalKey] = useState<number>(0);
 
-  useEffect(() => {
+  const fetchSummaries = async () => {
     const token = sessionStorage.getItem('accessToken');
     if (!token) {
-      router.push('/login-manager');
+      router.push('/manager/login');
       return;
     }
 
-    const fetchSummaries = async () => {
-      try {
-        const response = await axios.get(`${apiUrl}/v1/summaries`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+    try {
+      const response = await axios.get(`${apiUrl}/v1/summaries`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-        setSummaries(response.data);
-      } catch (error) {
-        console.error('Erro ao obter resumos:', error);
-      }
-    };
+      setSummaries(response.data);
+    } catch (error) {
+      console.error('Erro ao obter resumos:', error);
+    }
+  };
 
+  useEffect(() => {
     fetchSummaries();
-  }, [router]);
+  }, [router, isModalOpen]);
 
   const handleShowSummaryList = () => {
     setSelectedSummaryId(null); // Limpa o id selecionado ao mostrar a lista
     setShowSummaryList(true);
+    setIsModalOpen(false);
   };
 
   const handleEditSummary = (id: number) => {
     setSelectedSummaryId(id); // Define o id do resumo selecionado para edição
     setShowSummaryList(false); // Esconde a lista e mostra o formulário de edição
+    setIsModalOpen(true); // Abre a modal quando vamos editar um resumo
   };
 
   const handleDeleteSummary = async (id: number) => {
     try {
       const token = sessionStorage.getItem('accessToken');
       if (!token) {
-        router.push('/login-manager');
+        router.push('/manager/login');
         return;
       }
 
@@ -77,12 +80,14 @@ const SummariesPage: React.FC = () => {
   };
 
   const handleOpenModal = () => {
-    setSelectedSummaryId(null); // Limpa o id selecionado ao abrir a modal (modo criação)
+    setSelectedSummaryId(null); // Limpa o id selecionado ao abrir a modal para novo resumo
+    setShowSummaryList(false); // Esconde a lista e mostra o formulário para novo resumo
     setIsModalOpen(true); // Abre a modal definindo o estado como true
   };
 
   const handleCloseModal = () => {
     setIsModalOpen(false); // Fecha a modal definindo o estado como false
+    setModalKey((prevKey) => prevKey + 1);
   };
 
   return (
@@ -97,14 +102,16 @@ const SummariesPage: React.FC = () => {
         </>
       ) : (
         <SummaryForm
+          key={modalKey} // Passa a chave para remontar o componente SummaryForm
           selectedSummaryId={selectedSummaryId}
           isEditing={!!selectedSummaryId}
-          onCloseModal={handleCloseModal}
-          isModalOpen={isModalOpen}
+          onCloseModal={handleCloseModal} // Passa a função de fechar a modal para o SummaryFormComponent
+          isModalOpen={isModalOpen} // Passa o estado de exibição da modal para o SummaryFormComponent
         />
       )}
     </div>
   );
 };
+
 
 export default SummariesPage;

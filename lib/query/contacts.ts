@@ -3,7 +3,7 @@ import { gql } from '@apollo/client';
 const GET_ALL_CONTACTS = gql`
 	query 
 	{
-		contacts(skip: 0, take: 10) {
+		contacts(skip: 0, take: 1) {
 			id
 			linkedin
 			linkedin_url

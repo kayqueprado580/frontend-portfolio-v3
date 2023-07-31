@@ -20,7 +20,7 @@ const ProjectsComponent = () => {
 			const validImagesArr = await Promise.all(
 				data.projects.map(async (project: Project) => {
 					if (project.image) {
-						const response = await fetch(`/img/projects/${project.image}`);
+						const response = await fetch(project.image);
 						return response.ok;
 					}
 					return false;
@@ -35,7 +35,10 @@ const ProjectsComponent = () => {
 	}, [data]);
 
 	if (loading) return <p>Carregando...</p>;
-	if (error) return <p>Erro ao carregar os dados</p>;
+	if (error) {
+		console.log(error)
+		return <p>Erro ao carregar os dados</p>;
+	}
 
 	const projects = data.projects as Project[];
 
@@ -61,7 +64,7 @@ const ProjectsComponent = () => {
 								{project.image && validImages[index] && (
 									<div className="flex justify-center">
 										<img
-											src={`/img/projects/${project.image}`}
+											src={project.image}
 											className="rounded img-project w-54 h-64"
 											alt={project.image}
 										/>
@@ -86,66 +89,5 @@ const ProjectsComponent = () => {
 		</section>
 	);
 };
-
-
-
-// const ProjectsComponent = () => {
-// 	const { loading, error, data } = useQuery(GET_ALL_PROJECTS)
-
-// 	if (loading) return <p>Carregando...</p>
-// 	if (error) return <p>Erro ao carregar os dados</p>
-
-// 	if (!data.projects || data.projects.length === 0) {
-// 		return (
-// 			<section id="projects" className="mt-5 mb-5">
-// 				<div className="container justify-content-center">
-// 					<div className="row text-center mb-5">
-// 						<h2 className="title-section">Projetos</h2>
-// 					</div>
-// 					<div className="row text-center">
-// 						<h4>Nenhum projeto disponível</h4>
-// 					</div>
-// 				</div>
-// 			</section>
-// 		)
-// 	}
-
-// 	return (
-// 		<section id="projects" className="mt-5 mb-5">
-// 			<div className="justify-content-center">
-// 				<div className="row text-center mb-5">
-// 					<h2 className="title-section">Projetos</h2>
-// 				</div>
-// 				<div className="border">
-
-
-
-// 					<div className="d-flex flex-wrap bd-highlight mb-3 justify-content-center">
-// 						{data.projects.map((project: Project) => (
-// 							<div key={project.id} className="p-2 bd-highlight project-item ms-5 m-5">
-// 								<div className="row text-center">
-// 									<h3>{project.title}</h3>
-// 									<p>{project.description}</p>
-// 								</div>
-// 								<div className="row justify-content-center">
-// 									<img src={`/img/projects/${project.image}`} className="rounded img-project" alt={project.image} />
-// 									{/* <img src={`/uploads/${project.image}`} className="rounded img-project" alt={project.image} /> */}
-// 									<a href={project.url} target="_blank" className="text-end">
-// 										<button className="btn btn-sm btn-outline-secondary m-2 mt-4" type="button">
-// 											Acessar
-// 										</button>
-// 									</a>
-// 								</div>
-// 							</div>
-// 						))}
-// 					</div>
-
-
-
-// 				</div>
-// 			</div>
-// 		</section>
-// 	)
-// }
 
 export default ProjectsComponent
