@@ -213,7 +213,7 @@ const ProjectFormComponent: React.FC<ProjectFormProps> = ({
 
 						<div className="mb-4">
 							<label htmlFor="url" className="block mb-2 font-medium text-gray-900">
-								Descrição:
+								URL:
 							</label>
 							<input
 								type="text"
