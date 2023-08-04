@@ -14,6 +14,14 @@ interface PresentationListComponentProps {
 }
 
 const PresentationListComponent: React.FC<PresentationListComponentProps> = ({ presentations, onEditPresentation, onDeletePresentation }) => {
+  if (!presentations) {
+    return (
+      <div className="border-collapse">
+      <h2 className="pt-12 text-2xl font-bold mb-4 text-center">Lista de Apresentação</h2>
+      <h3 className="pt-12 text-2xl font-bold mb-4 text-center">Não há apresentações disponíveis</h3>
+      </div>
+    )
+  }
   return (
     <div className="border-collapse">
       <h2 className="pt-12 text-2xl font-bold mb-4 text-center">Lista de Apresentação</h2>

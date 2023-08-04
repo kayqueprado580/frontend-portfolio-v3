@@ -14,6 +14,13 @@ interface SummaryListComponentProps {
 }
 
 const SummaryListComponent: React.FC<SummaryListComponentProps> = ({ summaries, onEditSummary, onDeleteSummary }) => {
+  if (!summaries) {
+    return (
+      <div className="border-collapse">
+      <h2 className="pt-12 text-2xl font-bold mb-4 text-center">NO DATA</h2>
+      </div>
+    )
+  }
   return (
     <div className="border-collapse">
       <h2 className="pt-12 text-2xl font-bold mb-4 text-center">Lista de Resumos</h2>

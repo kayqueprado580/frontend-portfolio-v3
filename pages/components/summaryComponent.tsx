@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client'
 import GET_ALL_SUMMARIES from '../../lib/query/summaries'
 import NavbarSummary from './navbarSummaryComponent';
+import Image from 'next/image'
 
 interface Summary {
 	id: number
@@ -20,7 +21,7 @@ const SummaryComponent = () => {
 	return (
 		<div className="bg-header-img ">
 			<div className="flex flex-col items-center justify-center h-screen">
-				<img src="/img/logo.png" alt="logo" width="300" height="300" className="img-logo mb-4" />
+				<Image src="/img/logo.png" alt="logo" width="300" height="300" className="img-logo mb-4" />
 
 				{summaries.map((summary: Summary) => (
 					<div key={summary.id}>

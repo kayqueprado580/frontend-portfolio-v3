@@ -12,7 +12,8 @@ const nextConfig = {
   },
   env: {
     SITE_TITLE: 'Kayque Prado',
-    API_URL: 'http://localhost:3333',
+    // API_URL: 'http://localhost:3333',
+    API_URL: 'https://backend-portfolio-v3-production.up.railway.app',
   },
 }
 

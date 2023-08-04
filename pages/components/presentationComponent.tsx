@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client'
 import GET_PRESENTATIONS from '../../lib/query/presentations'
 import GET_SUMMARY from '../../lib/query/summary'
 import GET_ALL_SUMMARIES from '../../lib/query/summaries'
+import Image from 'next/image'
 
 
 interface Presentation {
@@ -26,7 +27,7 @@ const AboutComponent = () => {
 			<div className="container">
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 					<div className="col-md-12 lg:col-start-1 lg:col-end-2 disabled-about">
-						<img src="/img/about.png" className="w-40 h-auto rounded mx-auto lg:w-80 lg:mr-10" alt="foto perfil" />
+						<Image src="/img/about.png" className="w-40 h-auto rounded mx-auto lg:w-80 lg:mr-10" alt="foto perfil" />
 					</div>
 
 					{presentations.map((presentation: Presentation) => (

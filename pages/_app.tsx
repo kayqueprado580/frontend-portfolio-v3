@@ -15,7 +15,7 @@ function MyApp({ Component, pageProps }: AppProps) {
   useEffect(() => {
     document.title = 'Kayque Prado';
 
-    const handleRouteChange = (url) => {
+    const handleRouteChange = (url : any) => {
       document.title = 'Kayque Prado';
     };
     router.events.on('routeChangeComplete', handleRouteChange);

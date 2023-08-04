@@ -16,6 +16,14 @@ interface KnowledgeListComponentProps {
 }
 
 const KnowledgeListComponent: React.FC<KnowledgeListComponentProps> = ({ knowledges, onEditKnowledge, onDeleteKnowledge }) => {
+  if (!knowledges) {
+    return (
+      <div className="border-collapse">
+      <h2 className="pt-12 text-2xl font-bold mb-4 text-center">NO DATA</h2>
+      </div>
+    )
+  }
+
   return (
     <div className="border-collapse">
       <h2 className="pt-12 text-2xl font-bold mb-4 text-center">Lista de Conhecimentos</h2>

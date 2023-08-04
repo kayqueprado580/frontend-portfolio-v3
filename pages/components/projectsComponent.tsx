@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client'
 import GET_ALL_PROJECTS from '../../lib/query/projects'
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 
 interface Project {
 	id: number
@@ -63,7 +64,7 @@ const ProjectsComponent = () => {
 
 								{project.image && validImages[index] && (
 									<div className="flex justify-center">
-										<img
+										<Image
 											src={project.image}
 											className="rounded img-project w-54 h-64"
 											alt={project.image}

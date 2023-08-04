@@ -16,6 +16,14 @@ interface ProjectListComponentProps {
 }
 
 const ProjectListComponent: React.FC<ProjectListComponentProps> = ({ projects, onEditProject, onDeleteProject }) => {
+  if (!projects) {
+    return (
+      <div className="border-collapse">
+      <h2 className="pt-12 text-2xl font-bold mb-4 text-center">Lista de Projetos</h2>
+      <h3 className="pt-12 text-2xl font-bold mb-4 text-center">Não há projetos disponíveis</h3>
+      </div>
+    )
+  }
   return (
     <div className="border-collapse">
       <h2 className="pt-12 text-2xl font-bold mb-4 text-center">Lista de Projetos</h2>
@@ -45,6 +53,7 @@ const ProjectListComponent: React.FC<ProjectListComponentProps> = ({ projects, o
           </li>
         ))}
       </ul>
+
     </div>
   );
 };
