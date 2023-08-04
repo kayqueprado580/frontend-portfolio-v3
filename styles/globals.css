@@ -31,6 +31,7 @@ font-family: 'VT323', monospace;
   .subtitle-section
   .text-resume
   .dt
+  .card-text
   {
     color: white;
   }
@@ -111,20 +112,6 @@ a {
 
 .menu-index-item a:hover {
   color: var(--menu-hover);
-}
-
-.title-page {
-  font-family: 'Roboto Mono', monospace;
-  font-weight: 400;
-  color: var(--overlay);
-  font-size: 2rem;
-}
-
-.subtitle-page {
-  font-family: 'Roboto Mono', monospace;
-  font-weight: 800;
-  color: var(--overlay);
-  font-size: 1rem;
 }
 
 .title-section {
