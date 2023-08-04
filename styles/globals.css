@@ -20,11 +20,21 @@ font-family: 'VT323', monospace;
   body {
     color: white;
     background: black;
-    --overlay: #FAFAFA;
   }
   i {
     color: white;
   }
+  .contact
+  .title-page
+  .subtitle-page
+  .title-section
+  .subtitle-section
+  .text-resume
+  .dt
+  {
+    color: white;
+  }
+  
 }
 
 html,

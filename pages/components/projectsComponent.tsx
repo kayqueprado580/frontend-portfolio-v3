@@ -76,7 +76,7 @@ const ProjectsComponent = () => {
 									<a
 										href={project.url}
 										target="_blank"
-										className="border border-gray-400 hover:bg-gray-800 hover:text-white hover:border-white p-2 rounded-md"
+										className="dt border border-gray-400 hover:bg-gray-800 hover:text-white hover:border-white p-2 rounded-md"
 									>
 										Acessar
 									</a>
