@@ -18,13 +18,13 @@ font-family: 'VT323', monospace;
     color-scheme: dark;
   }
   body {
-    color: white;
-    background: black;
+    /* color: white; */
+    background: white;
   }
-  i {
+  /* i {
     color: white;
-  }
-  .contact
+  } */
+  /* .contact
   .title-page
   .subtitle-page
   .title-section
@@ -34,7 +34,7 @@ font-family: 'VT323', monospace;
   .card-text
   {
     color: white;
-  }
+  } */
   
 }
 
