@@ -12,34 +12,20 @@ font-family: 'Open Sans', sans-serif;
 font-family: 'Roboto Mono', monospace;
 font-family: 'VT323', monospace;
 */
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #fff; /* Cor de fundo para o modo claro */
-    /* color: #000; Cor do texto para o modo claro */
-    --white: #FAFAFA;
-    --red: #E83F5B;
-    --light-blue: #E0ECFF;
-    --background: #FBFCFF;
-    --overlay: #ffffff;
-    --icons-details: #A5B0C1;
-    --grey-dark: #4D5E77;
-    --grey-blue: #A1B2CD;
-    --grey-medium: #D3D9E2;
-    --grey-light: #E5EAF1;
-    --menu: #19596a;
-    --menu-hover: #2c9ebb;
-  }
-}
 
-/* @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
   }
   body {
     color: white;
     background: black;
+    --overlay: #FAFAFA;
   }
-} */
+  i {
+    color: white;
+  }
+}
 
 html,
 body {
