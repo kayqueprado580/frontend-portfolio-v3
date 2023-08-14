@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client'
 import GET_ALL_PROJECTS from '../../lib/query/projects'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import LoadingComponent from './loadingComponent'
 
 interface Project {
 	id: number
@@ -35,7 +36,23 @@ const ProjectsComponent = () => {
 		}
 	}, [data]);
 
-	if (loading) return <p>Carregando...</p>;
+	if (loading) {
+		return (
+			<section id="projects" className="mt-10 mb-10">
+				<div className="container mx-auto mt-10">
+					<div className="text-center mb-5">
+						<h2 className="title-section">Projetos</h2>
+					</div>
+
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 justify-center">
+						<p>Carregando...</p>
+						<LoadingComponent />
+					</div>
+				</div>
+			</section>
+		)
+	}
+	// if (loading) return <p>Carregando...</p>;
 	if (error) {
 		console.log(error)
 		return <p>Erro ao carregar os dados</p>;
@@ -44,8 +61,8 @@ const ProjectsComponent = () => {
 	const projects = data.projects as Project[];
 
 	return (
-		<section id="projects" className="mt-5 mb-5">
-			<div className="container mx-auto">
+		<section id="projects" className="mt-10 mb-10">
+			<div className="container mx-auto mt-10">
 				<div className="text-center mb-5">
 					<h2 className="title-section">Projetos</h2>
 				</div>
@@ -85,6 +102,7 @@ const ProjectsComponent = () => {
 							</div>
 						</div>
 					))}
+
 				</div>
 			</div>
 		</section>

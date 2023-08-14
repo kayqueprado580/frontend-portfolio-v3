@@ -14,7 +14,20 @@ interface Summary {
 const SummaryComponent = () => {
 	const { loading, error, data } = useQuery(GET_ALL_SUMMARIES)
 
-	if (loading) return <p>Carregando...</p>
+	if (loading) {
+		// return <p>Carregando...</p>
+		return (
+			<div className="bg-header-img ">
+				<div className="flex flex-col items-center justify-center h-screen">
+					<Image src="/img/logo.png" alt="logo" width="300" height="300" className="img-logo mb-4" />
+					<div>
+						<h1 className="text-3xl font-bold title-page">Carregando...</h1>
+						<NavbarSummary />
+					</div>
+				</div>
+			</div>
+		);
+	}
 	if (error) return <p>Erro ao carregar os dados</p>
 
 	const summaries = data.summaries

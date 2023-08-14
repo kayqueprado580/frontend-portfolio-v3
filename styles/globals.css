@@ -116,23 +116,23 @@ a {
 
 .title-section {
   font-family: 'Roboto Mono', monospace;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--overlay);
-  font-size: 1.5rem;
+  font-size: 1.9rem;
 }
 
 .subtitle-section {
   font-family: 'Roboto Mono', monospace;
   font-weight: 600;
   color: var(--overlay);
-  font-size: 0.8rem;
+  font-size: 1.1rem;
 }
 
 .text-resume {
   font-family: 'Open Sans', sans-serif;
   font-weight: 500;
   color: var(--overlay);
-  font-size: 1rem;
+  font-size: 1.2rem;
 }
 
 .card-text {
@@ -182,7 +182,7 @@ section.bg-contact .bg-links {
 /* @MEDIA */
 
 @media (max-width: 900px) {
-  .contact {
+   .contact {
       font-size: .9rem !important;
   }
 }
@@ -200,9 +200,6 @@ section.bg-contact .bg-links {
 }
 
 @media (max-width: 575px) {
-  .fixed-header {
-      display: none;
-  }
   .contact {
       font-size: .6em !important;
   }

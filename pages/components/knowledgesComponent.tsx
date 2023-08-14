@@ -1,6 +1,7 @@
 
 import { useQuery } from '@apollo/client';
 import GET_KNOWLEDGES from '../../lib/query/knowledges'
+import LoadingComponent from './loadingComponent';
 
 interface Knowledge {
 	id: number;
@@ -15,6 +16,22 @@ const KnowledgeComponent = () => {
 	const { loading, error, data } = useQuery(GET_KNOWLEDGES);
 
 	if (loading) return <p>Carregando...</p>;
+	if (loading) {
+		return (
+			<section id="skills" className="mt-10 mb-10">
+				<div className="row text-center mb-4 mt-10">
+					<h2 className="title-section mx-auto">Conhecimentos</h2>
+				</div>
+
+				<div className="container mx-auto">
+					<div className="grid gap-1 md:grid-cols-3 justify-center">
+						<p>Carregando...</p>
+						<LoadingComponent />
+					</div>
+				</div>
+			</section >
+		)
+	}
 	if (error) return <p>Erro ao carregar os dados</p>;
 
 	const chunkSize = 3;
@@ -27,8 +44,8 @@ const KnowledgeComponent = () => {
 
 	return (
 
-		<section id="skills" className="mt-5">
-			<div className="row text-center mb-4">
+		<section id="skills" className="mt-10 mb-10">
+			<div className="row text-center mb-4 mt-10">
 				<h2 className="title-section mx-auto">Conhecimentos</h2>
 			</div>
 
